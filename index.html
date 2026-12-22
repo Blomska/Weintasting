@@ -133,7 +133,7 @@ const CONFIG={
   namen:['Abi','Lisa','Anna','Andi','Jojo','Jana'], // bringen Wein mit und bewerten
   leitung:'Juli',                                    // führt durch den Abend, bewertet keinen Wein
   weine:2,                                           // Weine pro Person
-  gaenge:['Aperitif','Vorspeise','Hauptgang','Dessert'], // eine Runde pro Gang
+  gaenge:['Anheizen','Der Käse läuft','Nachlegen','Letztes Pfännchen'], // Namen der Runden beim Raclette
   raum:'spiritussis-weintasting',                    // eigener Bereich, getrennt von Pegeltour und Schnapsverkostung
   firebase:{
     apiKey:"AIzaSyA_DB7LjzisLyUFQb-Lx66BwCo_0LVK-y0",
@@ -231,7 +231,7 @@ function render(){
 function start(){tint();
   put('top',`<div class="hero">${cheers()}<h1>Spiritussis Weintasting</h1></div>`);
   put('low',`<section><h3>Wer bist du?</h3><div class="names">${P.map(p=>`<button data-me="${p.id}">${esc(p.n)}</button>`).join('')}<button data-me="${HOST}">${esc(CONFIG.leitung)}</button></div></section>
-  <section><h3>So läuft der Abend</h3><p class="soft">Alle bringen ${CONFIG.weine} Weine mit und tragen sie hier ein. ${esc(CONFIG.leitung)} schenkt zu jedem Gang eine Runde ein. Ihr bewertet Farbe, Duft, Geschmack und Abgang in aller Ruhe beim Essen. Nach dem Dessert wird aufgedeckt, wessen Wein der beste war.</p></section>`)}
+  <section><h3>So läuft der Abend</h3><p class="soft">Alle bringen ${CONFIG.weine} Weine mit und tragen sie hier ein. ${esc(CONFIG.leitung)} schenkt beim Raclette nach und nach vier Runden ein. Ihr bewertet Farbe, Duft, Geschmack und Abgang in aller Ruhe zwischen zwei Pfännchen. Nach dem letzten wird aufgedeckt, wessen Wein der beste war.</p></section>`)}
 
 const scheme=()=>`<section><h3>So wird bewertet</h3><ul>${CRIT.map(c=>`<li class="row" style="grid-template-columns:1fr auto"><span><b>${c.t}</b><span class="soft small">${c.h}</span></span><span class="dsp">${c.g} %</span></li>`).join('')}</ul><p class="soft small">Daraus wird eine Note bis 100 Punkte, wie bei den Profis. Den eigenen Wein bewertet niemand.</p></section>`;
 
